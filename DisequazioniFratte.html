@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disequazioni fratte · Matematica</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.65;background:#f8fafc;color:#1f2937}
+.navy-bg{background:#0b2a4a}.section-card{background:#fff;border-radius:16px;padding:30px;margin-bottom:24px;box-shadow:0 4px 12px rgba(11,42,74,.08)}.section-title{color:#0b2a4a;font-size:1.45rem;font-weight:700;margin-bottom:18px}.formula{color:#0b2a4a;font-size:1.55rem;text-align:center;margin:20px 0}.highlight{background:#f0fdf4;border-left:5px solid #15803d;border-radius:8px;padding:18px 22px;margin-top:20px}.highlight strong{color:#15803d}.method-steps{list-style:none;counter-reset:step;padding:0}.method-steps>li{counter-increment:step;position:relative;padding:0 0 23px 48px;font-size:1.08rem}.method-steps>li:before{content:counter(step);position:absolute;left:0;top:0;width:31px;height:31px;border-radius:50%;background:#0b2a4a;color:white;display:flex;align-items:center;justify-content:center;font-weight:700}.graph-frame{width:100%;max-width:790px;margin:16px auto 6px;display:block}.graph-frame text{font-family:Segoe UI,Tahoma,sans-serif}.solution{color:#15803d;font-size:1.35rem;font-weight:700;text-align:center}@media(max-width:640px){.section-card{padding:20px}.formula{font-size:1.2rem}}
+
+.math-inline{display:inline-block;white-space:nowrap}
+/* Le formule brevi nel testo non devono spezzarsi verticalmente */
+mjx-container[jax="SVG"]:not([display="true"]){display:inline-block!important;white-space:nowrap!important;vertical-align:middle;max-width:none!important}
+.method-steps>li{overflow-wrap:normal;word-break:normal;min-width:0}
+.method-steps>li p{overflow-wrap:normal;word-break:normal}
+/* Esercizi: testo HTML nativo per evitare sovrapposizioni MathJax */
+.exercise-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.exercise-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);align-items:center;gap:20px;padding:16px 18px;border:1px solid #e2e8f0;border-radius:12px;background:white;min-width:0}
+.exercise-row:nth-child(even){background:#f8fafc}
+.exercise-problem{display:flex;align-items:baseline;gap:14px;min-width:0}
+.exercise-label{flex:0 0 24px;font-weight:700;color:#0b2a4a}
+.exercise-math{font-family:Georgia,'Times New Roman',serif;font-size:1.2rem;line-height:1.65;overflow-wrap:anywhere;min-width:0}
+.exercise-answer{font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;line-height:1.5;color:#15803d;font-weight:700;text-align:right;overflow-wrap:anywhere}
+@media(max-width:740px){.exercise-row{grid-template-columns:minmax(0,1fr);gap:5px}.exercise-answer{text-align:left;padding-left:38px}}
+@media(max-width:420px){.exercise-row{padding:12px}.exercise-math{font-size:1.05rem}.exercise-answer{font-size:1rem}}
+
+</style>
+<style>.fr-exercises{display:block}.fr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:16px;padding:18px 14px;margin:10px 0;border:1px solid #e2e8f0;border-radius:12px}.fr-question{display:flex;align-items:center;gap:12px;min-width:0;color:#0b2a4a}.fr-question strong{flex:none}.fr-question span{min-width:0}.fr-answer{color:#15803d;background:#f0fdf4;padding:12px;text-align:right;border-radius:8px;min-width:0}.fr-row mjx-container{font-size:105%!important;max-width:100%!important}.fr-row mjx-container svg{max-width:100%;height:auto}@media(max-width:850px){.fr-row{grid-template-columns:minmax(0,1fr)}.fr-answer{text-align:left}}@media print{.fr-row{break-inside:avoid}}</style>
+</head>
+<body>
+<header class="navy-bg text-white py-10 shadow-lg">
+<div class="container mx-auto px-4 max-w-5xl">
+<a href="FunzioniElementari.html" class="inline-block mb-6 px-4 py-2 bg-white text-[#0b2a4a] font-semibold rounded-lg shadow hover:bg-gray-100 transition">← Funzioni elementari</a>
+<h1 class="text-3xl sm:text-4xl font-extrabold text-center">Disequazioni fratte</h1>
+</div>
+</header>
+<main class="container mx-auto px-4 py-10 max-w-5xl">
+
+<section class="section-card">
+<h2 class="section-title">Come risolvere una disequazione fratta</h2>
+<div class="highlight" style="margin-top:0">
+<ol class="method-steps">
+<li><strong>Svolgere i calcoli:</strong> unica frazione a sinistra, zero a destra.</li>
+<li><strong>Numeratore:</strong> \(N>0\) (oppure \(N\geq 0\) se compare l'uguaglianza). Risolvere.</li>
+<li><strong>Denominatore:</strong> \(D>0\), sempre. Risolvere.</li>
+<li><strong>Grafico dei segni:</strong> numeratore, denominatore, quoziente.</li>
+<li style="padding-bottom:0"><strong>Soluzione:</strong> scegliere il segno della disequazione originale.</li>
+</ol></div>
+<p class="mt-4"><strong>Attenzione:</strong> se si semplifica una frazione, ricordarsi di determinare le C.E. prima della semplificazione.</p>
+<p class="mt-2">Pallino pieno se lo zero del numeratore è incluso (\(\geq\) oppure \(\leq\)); vuoto se escluso. I valori che annullano il denominatore sono sempre esclusi.</p>
+</section>
+<section class="section-card"><h2 class="section-title">Esempio</h2>
+<div class="formula">\[\frac{x}{x^2-16}\leq 0\]</div>
+<ol class="method-steps">
+<li><strong>Svolgere tutti i calcoli.</strong> La disequazione è già nella forma richiesta.</li>
+<li><strong>Studiare il numeratore.</strong> Poiché nella disequazione originale compare l'uguaglianza, poniamo:
+<div class="formula">\[N\geq 0\quad\Rightarrow\quad x\geq 0\]</div></li>
+<li><strong>Studiare il denominatore.</strong> Poniamo il denominatore strettamente maggiore di zero:
+<div class="formula">\[D>0\quad\Rightarrow\quad x^2-16>0\]</div>
+<p>Utilizziamo il metodo dello studio dei segni di un prodotto. Scomponiamo la differenza di quadrati:</p>
+<div class="formula">\[(x+4)(x-4)>0\]</div>
+<p>Poniamo entrambi i fattori maggiori di zero:</p>
+<div class="formula">\[\begin{aligned}x+4>0&\quad\Rightarrow\quad x>-4\\x-4>0&\quad\Rightarrow\quad x>4\end{aligned}\]</div>
+<svg class="graph-frame" viewBox="0 0 790 245" role="img" aria-label="Segni del denominatore: positivo fuori da meno quattro e quattro, negativo tra i due zeri." xmlns="http://www.w3.org/2000/svg"><g font-size="17" fill="#0b2a4a"><path d="M 185 40 H 765 M 755 34 L 765 40 L 755 46" fill="none" stroke="black" stroke-width="2"/><text x="773" y="32">x</text><text x="373.33333333333337" y="27" text-anchor="middle">−4</text><path d="M373.33333333333337 40 V220" stroke="#cbd5e1" stroke-dasharray="4 5"/><text x="561.6666666666667" y="27" text-anchor="middle">4</text><path d="M561.6666666666667 40 V220" stroke="#cbd5e1" stroke-dasharray="4 5"/><text x="8" y="95" font-weight="600">Primo fattore</text><path d="M185 90 H373.33333333333337" stroke="#b54759" stroke-width="3" stroke-dasharray="8 7"/><text x="279.1666666666667" y="80" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><path d="M373.33333333333337 90 H561.6666666666667" stroke="#15803d" stroke-width="3" /><text x="467.50000000000006" y="80" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><path d="M561.6666666666667 90 H750" stroke="#15803d" stroke-width="3" /><text x="655.8333333333334" y="80" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><circle cx="373.33333333333337" cy="90" r="5" fill="white" stroke="#0b2a4a" stroke-width="2"/><text x="8" y="152" font-weight="600">Secondo fattore</text><path d="M185 147 H373.33333333333337" stroke="#b54759" stroke-width="3" stroke-dasharray="8 7"/><text x="279.1666666666667" y="137" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><path d="M373.33333333333337 147 H561.6666666666667" stroke="#b54759" stroke-width="3" stroke-dasharray="8 7"/><text x="467.50000000000006" y="137" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><path d="M561.6666666666667 147 H750" stroke="#15803d" stroke-width="3" /><text x="655.8333333333334" y="137" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><circle cx="561.6666666666667" cy="147" r="5" fill="white" stroke="#0b2a4a" stroke-width="2"/><text x="8" y="209" font-weight="600">Prodotto</text><text x="279.1666666666667" y="209" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><text x="467.50000000000006" y="209" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><text x="655.8333333333334" y="209" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><circle cx="373.33333333333337" cy="204" r="5" fill="white" stroke="#0b2a4a" stroke-width="2"/><circle cx="561.6666666666667" cy="204" r="5" fill="white" stroke="#0b2a4a" stroke-width="2"/></g></svg>
+<p>Il denominatore è positivo per:</p><div class="solution">\[x<-4\quad\text{oppure}\quad x>4\]</div>
+<p>Utilizzando il <strong>metodo della parabola</strong> per studiare il segno del denominatore, avremmo ottenuto lo stesso risultato.</p>
+</li>
+<li><strong>Costruire il grafico dei segni del numeratore e del denominatore.</strong> Riportiamo tutti i valori trovati sulla stessa linea dei numeri. Il quoziente è positivo quando numeratore e denominatore hanno lo stesso segno, negativo quando hanno segni opposti.
+<svg class="graph-frame" viewBox="0 0 790 245" role="img" aria-label="Quoziente negativo prima di meno quattro e tra zero e quattro; zero incluso, meno quattro e quattro esclusi." xmlns="http://www.w3.org/2000/svg"><g font-size="17" fill="#0b2a4a"><path d="M 185 40 H 765 M 755 34 L 765 40 L 755 46" fill="none" stroke="black" stroke-width="2"/><text x="773" y="32">x</text><text x="326.25" y="27" text-anchor="middle">−4</text><path d="M326.25 40 V220" stroke="#cbd5e1" stroke-dasharray="4 5"/><text x="467.5" y="27" text-anchor="middle">0</text><path d="M467.5 40 V220" stroke="#cbd5e1" stroke-dasharray="4 5"/><text x="608.75" y="27" text-anchor="middle">4</text><path d="M608.75 40 V220" stroke="#cbd5e1" stroke-dasharray="4 5"/><text x="8" y="95" font-weight="600">Numeratore</text><path d="M185 90 H326.25" stroke="#b54759" stroke-width="3" stroke-dasharray="8 7"/><text x="255.625" y="80" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><path d="M326.25 90 H467.5" stroke="#b54759" stroke-width="3" stroke-dasharray="8 7"/><text x="396.875" y="80" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><path d="M467.5 90 H608.75" stroke="#15803d" stroke-width="3" /><text x="538.125" y="80" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><path d="M608.75 90 H750" stroke="#15803d" stroke-width="3" /><text x="679.375" y="80" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><circle cx="467.5" cy="90" r="5" fill="#0b2a4a" stroke="#0b2a4a" stroke-width="2"/><text x="8" y="152" font-weight="600">Denominatore</text><path d="M185 147 H326.25" stroke="#15803d" stroke-width="3" /><text x="255.625" y="137" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><path d="M326.25 147 H467.5" stroke="#b54759" stroke-width="3" stroke-dasharray="8 7"/><text x="396.875" y="137" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><path d="M467.5 147 H608.75" stroke="#b54759" stroke-width="3" stroke-dasharray="8 7"/><text x="538.125" y="137" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><path d="M608.75 147 H750" stroke="#15803d" stroke-width="3" /><text x="679.375" y="137" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><circle cx="326.25" cy="147" r="5" fill="white" stroke="#0b2a4a" stroke-width="2"/><circle cx="608.75" cy="147" r="5" fill="white" stroke="#0b2a4a" stroke-width="2"/><text x="8" y="209" font-weight="600">Quoziente</text><text x="255.625" y="209" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><text x="396.875" y="209" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><text x="538.125" y="209" text-anchor="middle" fill="#b54759" font-size="22" font-weight="bold">-</text><text x="679.375" y="209" text-anchor="middle" fill="#15803d" font-size="22" font-weight="bold">+</text><path d="M323.25 194 V214 M329.25 194 V214" stroke="#0b2a4a" stroke-width="2"/><circle cx="467.5" cy="204" r="5" fill="#0b2a4a" stroke="#0b2a4a" stroke-width="2"/><path d="M605.75 194 V214 M611.75 194 V214" stroke="#0b2a4a" stroke-width="2"/></g></svg>
+<p class="text-sm">Linea continua: positivo (+). Linea tratteggiata: negativo (−). Pallino pieno: zero del numeratore incluso. Doppia barra: valore escluso dal dominio.</p></li>
+<li><strong>Scegliere il segno della disequazione originale.</strong> Cerchiamo dove il quoziente è negativo oppure uguale a zero. Includiamo 0 ed escludiamo −4 e 4.
+<div class="highlight"><div class="solution">\[x<-4\quad\text{oppure}\quad 0\leq x<4\]</div></div></li>
+</ol></section>
+<section class="section-card"><h2 class="section-title">Esercizi</h2><p class="mb-4">Risolvi le seguenti disequazioni fratte.</p><div class="fr-exercises"><div class="fr-row"><div class="fr-question"><strong>a.</strong><span>\(\displaystyle \frac{x^2-3x}{x^2-4}&gt;0\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-2\vee 0&lt;x&lt;2\vee x&gt;3\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>b.</strong><span>\(\displaystyle \frac{x^2-4x-5}{2x^2-x-1}\leq0\)</span></div><div class="fr-answer">\(\displaystyle -1\leq x&lt;-\frac12\vee 1&lt;x\leq5\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>c.</strong><span>\(\displaystyle \frac1{x+2}-\frac1{x-1}&gt;1\)</span></div><div class="fr-answer">\(\displaystyle -2&lt;x&lt;1\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>d.</strong><span>\(\displaystyle \frac{x^2}{x+1}&gt;\frac12\)</span></div><div class="fr-answer">\(\displaystyle -1&lt;x&lt;-\frac12\vee x&gt;1\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>e.</strong><span>\(\displaystyle \frac6{x+2}\geq3-x\)</span></div><div class="fr-answer">\(\displaystyle -2&lt;x\leq0\vee x\geq1\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>f.</strong><span>\(\displaystyle \frac1{x^2+x}-\frac1x\geq\frac2{x+1}\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-1\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>g.</strong><span>\(\displaystyle \frac{x^2+3x-4}{x^2}-\frac1x\geq1\)</span></div><div class="fr-answer">\(\displaystyle x\geq2\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>h.</strong><span>\(\displaystyle \frac{x+1}{x}\leq\frac2{2-x}\)</span></div><div class="fr-answer">\(\displaystyle -2\leq x&lt;0\vee 1\leq x&lt;2\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>i.</strong><span>\(\displaystyle \frac{x+1}{2x-x^2}&gt;-\frac43\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-\frac14\vee 0&lt;x&lt;2\vee x&gt;3\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>j.</strong><span>\(\displaystyle \frac1x&gt;\frac1{x-1}\)</span></div><div class="fr-answer">\(\displaystyle 0&lt;x&lt;1\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>k.</strong><span>\(\displaystyle \frac1{x+1}&lt;\frac1{2x-2}\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-1\vee 1&lt;x&lt;3\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>l.</strong><span>\(\displaystyle \frac2{x-1}\leq\frac1{x+2}\)</span></div><div class="fr-answer">\(\displaystyle x\leq-5\vee -2&lt;x&lt;1\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>m.</strong><span>\(\displaystyle \frac2x&gt;x\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-\sqrt2\vee 0&lt;x&lt;\sqrt2\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>n.</strong><span>\(\displaystyle \frac1{x^2+2x}+\frac1x\leq\frac1{2x+4}\)</span></div><div class="fr-answer">\(\displaystyle x\leq-6\vee -2&lt;x&lt;0\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>o.</strong><span>\(\displaystyle \frac1{3x^2-2x-1}&gt;-1\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-\frac13\vee 0&lt;x&lt;\frac23\vee x&gt;1\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>p.</strong><span>\(\displaystyle \frac{x-1}{2x^2+1}&gt;-1\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-\frac12\vee x&gt;0\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>q.</strong><span>\(\displaystyle \frac{x^2}{3x^2-2x+1}&gt;1\)</span></div><div class="fr-answer">\(\displaystyle \text{Impossibile}\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>r.</strong><span>\(\displaystyle \frac1x+\frac1{x-1}\geq\frac2{x^2-x}\)</span></div><div class="fr-answer">\(\displaystyle 0&lt;x&lt;1\vee x\geq\frac32\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>s.</strong><span>\(\displaystyle \frac{x}{x+1}\geq\frac1x-\frac53\)</span></div><div class="fr-answer">\(\displaystyle x&lt;-1\vee -\frac34\leq x&lt;0\vee x\geq\frac12\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>t.</strong><span>\(\displaystyle \frac1{2x+4}-\frac1{2-x}\geq\frac1{3x+6}\)</span></div><div class="fr-answer">\(\displaystyle -2&lt;x\leq-\frac{10}7\vee x&gt;2\)</div></div>
+<div class="fr-row"><div class="fr-question"><strong>u.</strong><span>\(\displaystyle \frac1{x^2-4}\leq\frac1{x-2}-\frac1{2x+4}\)</span></div><div class="fr-answer">\(\displaystyle -4\leq x&lt;-2\vee x&gt;2\)</div></div>
+</div></section>
+</main><footer class="navy-bg text-white py-6 mt-12 text-center text-sm">Matematica · Alessia Selmi · A.S. 2026–2027</footer></body></html>
