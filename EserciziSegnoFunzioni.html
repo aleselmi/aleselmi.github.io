@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Studio grafico del segno</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0b2a4a;font:17px/1.6 'Segoe UI',sans-serif}header,footer{background:#0b2a4a;color:white;text-align:center;padding:24px}header a{color:white;display:block;text-align:left}h1{margin:12px 0}main{max-width:850px;margin:28px auto;padding:0 16px}.card{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 16px #0b2a4a18}svg{display:block;width:100%;height:auto;max-width:650px;margin:auto}.question{text-align:center;font-size:30px;font-weight:bold;margin:12px}details{border:1px solid #bbdfc6;border-radius:10px;padding:14px;background:#f0fdf4;color:#15803d}summary{cursor:pointer;font-weight:bold}.solution{text-align:center;font-size:24px;padding:12px;overflow-wrap:anywhere}button{display:block;margin:20px auto 0;background:#0b2a4a;color:white;border:0;border-radius:9px;padding:13px 22px;font:inherit;font-weight:bold;cursor:pointer}footer{margin-top:40px;font-size:14px} @media(max-width:500px){.card{padding:12px}h1{font-size:26px}}
+</style></head><body><header><a href="index.html">← Home</a><h1>Studio grafico del segno di una funzione</h1></header><main><div class="card"><p>Osserva il grafico e scrivi per quali valori di x è verificata la disequazione.</p><svg id="graph" viewBox="0 0 640 410" role="img" aria-label="Grafico della funzione con assi numerati"></svg><div class="question" id="question"></div><details id="answer"><summary>Mostra soluzione</summary><div class="solution" id="solution"></div></details><button id="next">Genera un nuovo esercizio</button></div></main><footer>Matematica · Alessia Selmi · A.S. 2026–2027</footer><script>
+const svg=document.getElementById('graph'), ns='http://www.w3.org/2000/svg';const X=x=>320+46*x,Y=y=>205-30*y;function el(tag,attrs,t){let e=document.createElementNS(ns,tag);for(let k in attrs)e.setAttribute(k,attrs[k]);if(t!==undefined)e.textContent=t;svg.append(e);return e}function line(x1,y1,x2,y2,stroke,w=1,dash=''){el('line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash})}function label(x,y,t,anchor='middle'){el('text',{x,y,fill:'#0b2a4a','font-size':16,'text-anchor':anchor},t)}const rand=a=>a[Math.floor(Math.random()*a.length)];let last='';function generate(){let type,a,b,c,s,op,key,f,roots=[],poles=[],domain=-Infinity,closed=false;
+
+do{type=rand(['line','parabola','hyperbola','cubic','fraction','abs','log','exp','tangent','quartic','absquad','radical','rational','composed','radprod','threebranches','doublepoles','touchpoles','wave']);let v=[-4,-3,-2,-1,0,1,2,3,4];a=rand(v.slice(0,5));b=rand(v.filter(x=>x>=a+2&&x<=2));c=rand(v.filter(x=>x>b));s=rand([-1,1]);op=rand(['>','<','≥','≤']);key=[type,a,b,c,s,op].join();}while(key===last);last=key;
+if(type==='threebranches'){let h=rand([-1,0,1]); f=x=>s*2*(x-h)/(1-(x-h)**2);roots=[h];poles=[h-1,h+1]}
+if(type==='doublepoles'){let h=rand([-1,0,1]);f=x=>s*2/(1-(x-h)**2);poles=[h-1,h+1]}
+if(type==='touchpoles'){let h=rand([-1,0,1]);f=x=>s*.6*(x-h)**2*(4-(x-h)**2)/((x-h-1)**2*(x-h+1)**2);roots=[h-2,h,h+2];poles=[h-1,h+1]}
+if(type==='wave'){let h=rand([-1,0,1]);f=x=>s*.035*(x-h+3)*(x-h+1)*(x-h-1)*(x-h-3);roots=[h-3,h-1,h+1,h+3]}
+if(type==='line'){f=x=>s*(x-a);roots=[a]}
+if(type==='parabola'){f=x=>s*.45*(x-a)*(x-b);roots=[a,b]}
+if(type==='hyperbola'){f=x=>s*3/(x-b);poles=[b]}
+if(type==='cubic'){f=x=>s*.12*(x-a)*(x-b)*(x-c);roots=[a,b,c]}
+if(type==='fraction'){f=x=>s*(x-a)/(x-b);roots=[a];poles=[b]}
+if(type==='abs'){f=x=>s*(Math.abs(x-(a+b)/2)-(b-a)/2);roots=[a,b]}
+if(type==='log'){domain=a-1;f=x=>s*Math.log2(x-domain);roots=[a];poles=[domain]}
+if(type==='exp'){f=x=>s*(Math.pow(1.7,x-a)-1);roots=[a]}
+if(type==='tangent'){f=x=>s*.5*(x-a)**2;roots=[a]}
+if(type==='quartic'){f=x=>s*.07*(x-a)*(x-b)**2*(x-c);roots=[a,b,c]}
+if(type==='absquad'){let h=rand([-1,0,1]);f=x=>s*.5*(Math.abs((x-h)**2-5)-4);roots=[h-3,h-1,h+1,h+3]}
+if(type==='radical'){domain=a;closed=true;f=x=>s*(Math.sqrt(x-a)-Math.sqrt(b-a));roots=[b]}
+if(type==='rational'){f=x=>s*.7*(x-a)*(x-c)/(x-b);roots=[a,c];poles=[b]}
+if(type==='composed'){f=x=>s*2*Math.tanh(.3*(x-a)*(x-b)*(x-c));roots=[a,b,c]}
+if(type==='radprod'){domain=a;closed=true;f=x=>s*.6*Math.sqrt(x-a)*(x-b);roots=[a,b]}
+svg.replaceChildren();el('defs',{});let defs=svg.lastChild,clip=document.createElementNS(ns,'clipPath');clip.id='plot';let rect=document.createElementNS(ns,'rect');for(let [k,v] of Object.entries({x:35,y:20,width:570,height:370}))rect.setAttribute(k,v);clip.append(rect);defs.append(clip);for(let x=-6;x<=6;x++){line(X(x),20,X(x),390,'#e2e8f0');if(x!==0)label(X(x),Y(0)+21,x)}for(let y=-6;y<=6;y++){line(35,Y(y),605,Y(y),'#e2e8f0');if(y!==0)label(X(0)-9,Y(y)+5,y,'end')}line(30,Y(0),614,Y(0),'#0b2a4a',1.8);line(X(0),395,X(0),10,'#0b2a4a',1.8);el('path',{d:'M606 200 L614 205 L606 210 M315 18 L320 10 L325 18',stroke:'#0b2a4a',fill:'none','stroke-width':1.8});label(620,194,'x');label(344,18,'y');label(309,225,'0');for(let p of poles)line(X(p),20,X(p),390,'#64748b',1.5,'6 5');let d='',prev=null;for(let i=0;i<=2400;i++){let x=-6.2+i*12.4/2400,y=f(x);if(x<domain||(!closed&&x===domain)||!Number.isFinite(y)||Math.abs(y)>30){prev=null;continue}let cross=prev!==null&&poles.some(p=>prev<p&&x>=p);d+=(prev===null||cross?'M':'L')+X(x).toFixed(2)+' '+Y(y).toFixed(2)+' ';prev=x}el('path',{d,fill:'none',stroke:'#0b2a4a','stroke-width':3.3,'clip-path':'url(#plot)','stroke-linejoin':'round'});for(let r of roots)el('circle',{cx:X(r),cy:Y(0),r:4,fill:'#0b2a4a'});
+if(closed)el('circle',{cx:X(domain),cy:Y(f(domain)),r:4.5,fill:'#0b2a4a'});
+let cuts=[...new Set([...roots,...poles,...(Number.isFinite(domain)?[domain]:[])])].sort((a,b)=>a-b),bounds=[-Infinity,...cuts,Infinity],pieces=[],incl=op==='≥'||op==='≤',positive=op==='>'||op==='≥';
+const valid=x=>x>=domain&&(x!==domain||closed)&&!poles.includes(x);
+const good=x=>valid(x)&&(roots.includes(x)?incl:(positive?f(x)>0:f(x)<0));
+let intervals=[];for(let i=0;i<bounds.length-1;i++){let l=bounds[i],r=bounds[i+1],m=!isFinite(l)?(isFinite(r)?r-1:0):!isFinite(r)?l+1:(l+r)/2;if(good(m))intervals.push({l,r,li:isFinite(l)&&good(l),ri:isFinite(r)&&good(r)});}
+for(let x of cuts)if(good(x)&&!intervals.some(t=>(t.l===x&&t.li)||(t.r===x&&t.ri)))intervals.push({l:x,r:x,li:true,ri:true});
+intervals.sort((a,b)=>a.l-b.l);let merged=[];for(let t of intervals){let p=merged.at(-1);if(p&&p.r===t.l&&(p.ri||t.li)){p.r=t.r;p.ri=t.ri}else merged.push(t)}
+for(let {l,r,li,ri} of merged){if(l===r)pieces.push('x = '+l);else if(!isFinite(l)&&!isFinite(r))pieces.push('∀ x ∈ ℝ');else if(!isFinite(l))pieces.push('x '+(ri?'≤':'<')+' '+r);else if(!isFinite(r))pieces.push('x '+(li?'≥':'>')+' '+l);else pieces.push(l+' '+(li?'≤':'<')+' x '+(ri?'≤':'<')+' '+r)}
+document.getElementById('question').textContent='f(x) '+op+' 0';document.getElementById('solution').textContent=pieces.join('  ∨  ')||'∅';document.getElementById('answer').open=false}document.getElementById('next').addEventListener('click',generate);generate();</script></body></html>
